@@ -10,7 +10,10 @@ public class AppDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer("Server=BACK-UP;Database=EfCoreDemo;Trusted_Connection=True;");
+
+
     }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Explicitly configure primary keys if needed

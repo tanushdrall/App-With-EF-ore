@@ -1,20 +1,43 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 
 public class Person
 {
     public int Id { get; set; }
-    public string Name { get; set; }   
-    public int Age { get; set; }    
+    public string Name { get; set; }
 
-    //Place order Property 
-    public ICollection<Order> Orders { get; set; }
+    private int _age;
+    public int Age  // ==== Validation Part ====
+    {
+        get => _age;
+        set
+        {
+            if (value < 0 || value > 89)
+                throw new InvalidAgeException("Invalid age entered", value);
+            _age = value;
+        }
+    }
 
-    private Person() { }
+    public ICollection<Order> Orders { get; set; } = new List<Order>();
+
+    private Person() { } // EF Core needs this
 
     public Person(string name, int age)
     {
         Name = name;
-        Age = age;
+        Age = age; // Validation runs here
+    }
+    
+    
 
+    // ===== Custom Exception =====
+    public class InvalidAgeException : Exception
+    {
+        public int InvalidValue { get; }
+        public InvalidAgeException(string message, int invalidValue) : base(message)
+        {
+            InvalidValue = invalidValue;
+        }
     }
 }

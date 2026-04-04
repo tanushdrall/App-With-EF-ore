@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
+using System.Security.Cryptography;
 
 public static class DbSeed
 {
@@ -7,6 +9,11 @@ public static class DbSeed
         modelBuilder.Entity<Person>().HasData(
             new Person("Tanush", 25) { Id = 1 },
             new Person("Sumit", 30) { Id = 2 }
+
+
+
+        //modelBuilder.Entity<Person.InvalidAgeException>().HasData(
+        //new Person.InvalidAgeException("Invalid age entered", -5) 
         );
 
         modelBuilder.Entity<Book>().HasData(
@@ -19,4 +26,7 @@ public static class DbSeed
             new Order(2, 2, 1) { Id = 2, OrderDate = new DateTime(2026, 4, 3) }
         );
     }
+
+        
 }
+

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 public class EfRepository<T> : IRepository<T> where T : class
 {
@@ -32,4 +33,7 @@ public class EfRepository<T> : IRepository<T> where T : class
         _dbSet.Remove(entity);
         _context.SaveChanges();
     }
+    public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
+        => _dbSet.Where(predicate).ToList();
+
 }
