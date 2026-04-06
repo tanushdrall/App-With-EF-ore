@@ -259,3 +259,9 @@ E:\C# Projects\EFCore.Clean\App With EF ore\obj\Debug\net8.0\refint\App With EF 
 E:\C# Projects\EFCore.Clean\App With EF ore\obj\Debug\net8.0\App With EF ore.pdb
 E:\C# Projects\EFCore.Clean\App With EF ore\obj\Debug\net8.0\App With EF ore.genruntimeconfig.cache
 E:\C# Projects\EFCore.Clean\App With EF ore\obj\Debug\net8.0\ref\App With EF ore.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.Configuration.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Json.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Physical.dll
+E:\C# Projects\EFCore.Clean\App With EF ore\bin\Debug\net8.0\Microsoft.Extensions.FileSystemGlobbing.dll

@@ -1,6 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
-using System.Security.Cryptography;
 
 public static class DbSeed
 {

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
 
 public class Person
@@ -25,12 +24,13 @@ public class Person
 
     public Person(string name, int age)
     {
+        if (age < 0)
+            throw new InvalidAgeException("Age cannot be negative", age);
         Name = name;
         Age = age; // Validation runs here
     }
     
     
-
     // ===== Custom Exception =====
     public class InvalidAgeException : Exception
     {

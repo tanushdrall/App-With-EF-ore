@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Security.Cryptography;
 
 public class AppDbContext : DbContext
 {
@@ -24,16 +23,18 @@ public class AppDbContext : DbContext
         //relationship
         modelBuilder.Entity<Order>()
         .HasOne(o => o.Person)
-        .WithMany()
+        .WithMany(p => p.Orders)
         .HasForeignKey(o => o.PersonId);
 
         modelBuilder.Entity<Order>()
             .HasOne(b => b.Book)
-            .WithMany()
+            .WithMany(b => b.Orders)
             .HasForeignKey(o => o.BookId);
 
         //Seed callng
         DbSeed.Seed(modelBuilder);
+
+
     }
   
 }

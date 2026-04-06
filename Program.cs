@@ -1,23 +1,32 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System;
-using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 class Program
 {
-    static void Main()
+    static async Task Main(string[] args)   
     {
         using (var context = new AppDbContext())
         {
-            var orders = context.Orders
+            var orders = await context.Orders
                 .Include(o => o.Person)
                 .Include(o => o.Book)
-                .ToList();
+                .ToListAsync();
 
             foreach (var o in orders)
             {
-                Console.WriteLine($"{o.Person.Name} ordered {o.Quantity} of {o.Book.Title}");
+                //Console.WriteLine($"{o.Person.Name} ordered {o.Quantity} of {o.Book.Title}");
+                if (o.Person != null && o.Book != null)
+                {
+                    Console.WriteLine($"{o.Person.Name} ordered {o.Quantity} of {o.Book.Title}");
+                }
+                else
+                {
+                    Console.WriteLine("Order has missing Person or Book reference.");
+                }
             }
         }
+
         //Peron Exception Handling
         try
         {
@@ -33,7 +42,8 @@ class Program
         //Book Exception Handling
         try
         {
-            var book1 = new Book("C# in Depth", "Jon Skeet", "1990"); // Valid
+            //var book1 = new Book("C# in Depth", "Jon Skeet", "1990"); // Valid
+            var book1 = new Book("C# in Depth", "Jon Skeet", 1990);
             Console.WriteLine($"{book1.Title} by {book1.Author}, published {book1.Year}");
 
             // ❌ Invalid: empty title
@@ -44,5 +54,6 @@ class Program
         {
             Console.WriteLine($"Validation failed: {ex.Message}");
         }
+        
     }
-    }
+}
