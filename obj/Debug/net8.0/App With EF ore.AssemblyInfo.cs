@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App With EF ore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72cb77e63402dbb6e37d64704941ad766b9f13f6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+edcd9e57362c1c1b0c401491cbac1118e8abe42a")]
 [assembly: System.Reflection.AssemblyProductAttribute("App With EF ore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App With EF ore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -12,28 +12,62 @@ public class EfRepository<T> : IRepository<T> where T : class
         _dbSet = _context.Set<T>();
     }
 
-    public IEnumerable<T> GetAll() => _dbSet.ToList();
+    public async Task<IEnumerable<T>> GetAllAsync()
+        => await _dbSet.ToListAsync();
 
-    public T GetById(int id) => _dbSet.Find(id);
 
-    public void Add(T entity)
+    public async Task<T> GetByIdAsync(int id)
+        => await _dbSet.FindAsync(id);
+
+    public async Task AddAsync(T entity)
     {
-        _dbSet.Add(entity);
-        _context.SaveChanges();
+        await _dbSet.AddAsync(entity);
+        await _context.SaveChangesAsync();
     }
 
-    public void Update(T entity)
+    public async Task UpdateAsync(T entity)
     {
         _dbSet.Update(entity);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 
-    public void Delete(T entity)
+    public async Task DeleteAsync(T entity)
     {
         _dbSet.Remove(entity);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
-    public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
-        => _dbSet.Where(predicate).ToList();
 
+    public async Task<IEnumerable<T>> FindAsync(
+        Expression<Func<T, bool>> predicate)
+        => await _dbSet.Where(predicate).ToListAsync();
 }
+//    public IEnumerable<T> GetAll()
+//    {
+//        throw new NotImplementedException();
+//    }
+
+//    public T GetById(int id)
+//    {
+//        throw new NotImplementedException();
+//    }
+
+//    public void Add(T entity)
+//    {
+//        throw new NotImplementedException();
+//    }
+
+//    public void Update(T entity)
+//    {
+//        throw new NotImplementedException();
+//    }
+
+//    public void Delete(T entity)
+//    {
+//        throw new NotImplementedException();
+//    }
+
+//    public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
+//    {
+//        throw new NotImplementedException();
+//    }
+//}

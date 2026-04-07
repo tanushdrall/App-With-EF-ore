@@ -12,6 +12,7 @@ This is a **focused EF Core reference app** — built clean from scratch
 after mastering the generic repository pattern in `CSharp.GenericRepository`.
 Every file is separated by responsibility.
 All code typed manually to build real understanding.
+Every concept understood before moving to the next.
 
 ---
 
@@ -25,9 +26,10 @@ All code typed manually to build real understanding.
 - `DbSet.FindAsync()` vs `FirstOrDefaultAsync()`
 - `SaveChangesAsync()` after every operation
 - Fluent API (`HasOne`, `WithMany`, `HasForeignKey`)
+- `.Include()` eager loading
 
 ### Async/Await
-- `async Task Main()` entry point
+- `static async Task Main()` entry point
 - Full async repository pattern
 - `await` on every DB operation
 - `ToListAsync()` instead of `ToList()`
@@ -37,6 +39,7 @@ All code typed manually to build real understanding.
 - Why async beats Mutex for server efficiency
 - Thread efficiency — no blocking while waiting
 - Modern C# standard (introduced .NET 4.5)
+- Legacy apps used Mutex/threads — async replaced them
 
 ### Configuration
 - `appsettings.json` for connection string
@@ -56,30 +59,27 @@ All code typed manually to build real understanding.
 - `EfRepository<T>` implementation — fully async
 - `DbSet<T>` cached in constructor
 - `Expression<Func<T, bool>>` for DB level filtering
+- `FindAsync` with `Expression` not `Func`
 
-### Entities
+### Entities & Validation
 - Private constructors for EF Core compatibility
 - `private set` properties
 - Constructor validation
 - Backing fields with property validation
-
-### Validation & Exceptions
-- Age validation (0-89) with backing field
 - Nested `InvalidAgeException` inside `Person`
-- `InvalidValue` property on exception
-- Book constructor validation
-- `ArgumentException` for invalid fields
+- `InvalidValue` property on custom exception
 
 ### Seeding
 - `HasData()` in `OnModelCreating`
 - Manual Id required for `HasData()`
 - Seeds Person, Book, Order tables
 
-### Safety
-- Null checks on navigation properties
-- Exception handling demos in `Program.cs`
-- Try-catch for validation errors
-- `T?` nullable return on `GetByIdAsync`
+### Safety & Clean Code
+- Null conditional operator `?.` on navigation properties
+- Exception handling commented as reference
+- Separation of Concerns — loop handles menu only
+- Single Responsibility per class
+- `using var context` for proper disposal
 
 ---
 
@@ -91,7 +91,7 @@ All code typed manually to build real understanding.
 | One request at a time | Multiple requests handled |
 | Server struggles under load | Server scales efficiently |
 | Mutex needed for safety | No Mutex needed |
-| Legacy approach | Modern standard ✅ |
+| Legacy approach (pre .NET 4.5) | Modern standard ✅ |
 
 ---
 
@@ -131,6 +131,18 @@ Order   →  Id, PersonId, BookId
 
 ---
 
+## CRUD Menu
+
+```
+1. Show Orders   →  await ToListAsync() + Include()
+2. Add Order     →  await SaveChangesAsync()
+3. Update Order  →  await FindAsync() + SaveChangesAsync()
+4. Delete Order  →  await FindAsync() + Remove() + SaveChangesAsync()
+5. Exit          →  clean exit
+```
+
+---
+
 ## Project structure
 
 ```
@@ -145,7 +157,7 @@ CSharp.EFCore.Relationships/
 ├── DbSeeder.cs          →  HasData() seed
 ├── appsettings.json     →  connection string + logging
 ├── Migrations/          →  EF Core migrations
-└── Program.cs           →  async Main + demos
+└── Program.cs           →  async Main + CRUD menu
 ```
 
 ---
@@ -207,8 +219,8 @@ dotnet run
 | Manual Id in seed | `HasData()` with EF Core |
 | No navigation props | `.Include()` eager loading |
 | Hardcoded connection | `appsettings.json` |
+| `Func` predicate | `Expression<Func<T,bool>>` DB level |
 | No nested exceptions | `InvalidAgeException` in `Person` |
-| Func predicate | `Expression<Func<T,bool>>` DB level |
 
 ---
 
@@ -228,7 +240,20 @@ dotnet run
 - How legacy apps used threads and Mutex
 - Why async/await was a game changer in .NET 4.5
 - How `Expression<Func<T,bool>>` filters at DB level
-- How to separate files by single responsibility
+- Separation of Concerns — each class one responsibility
+- Why exception demos belong outside the main loop
+- Logic behind every concept before implementation
+
+---
+
+## Reference comments in code
+
+```
+Old sync code        →  commented, kept as reference
+Exception demos      →  commented, kept as reference
+Object initializer   →  commented vs constructor shown
+These are intentional — not forgotten code
+```
 
 ---
 
@@ -252,7 +277,7 @@ public interface IRepository<T> where T : class
 ## Next steps planned
 
 ```
-⬜  Full CRUD menu in Program.cs
+⬜  Full Person and Book CRUD menu
 ⬜  Dependency injection
 ⬜  Move to MVC (same entities, same EF Core)
 ```
@@ -276,3 +301,4 @@ public interface IRepository<T> where T : class
 > Old app used as reference only — not as source to copy from.
 > Every concept understood before moving to next.
 > Logic behind every concept explored before implementation.
+> Generics is the soul of C# — everything connects back to it.

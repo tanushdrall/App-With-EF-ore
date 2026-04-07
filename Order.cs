@@ -1,9 +1,10 @@
 ﻿public class Order
 {
+
     public int Id { get; set; }
     public int PersonId { get; set; }
     public int BookId { get; set; }
-    
+
     public int Quantity { get; set; }
     public Person Person { get; set; }
     public Book Book { get; set; }
@@ -18,4 +19,4 @@
         OrderDate = DateTime.Now;
     }
 }
-    
+
